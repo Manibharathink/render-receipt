@@ -1,0 +1,13 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": "25",
+  "video": "h264",
+  "pixels": "yuv420p",
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "hz": 48000
+  },
+  "maxSeconds": 60
+}
