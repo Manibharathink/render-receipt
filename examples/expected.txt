@@ -1,0 +1,21 @@
+RENDER RECEIPT  /  1.0.0
+1080 × 1920  /  25 fps  /  h264 · yuv420p  /  aac · 2 ch · 48000 Hz  /  ≤ 60 s
+
+[FIX] teaser.json
+  Frame size · expected 1080 × 1920 · found 1920 × 1080
+    Set the export dimensions and check crop and framing.
+  Average fps · expected 25 · found 24
+    Set the exact export frame rate. Review cadence before retiming.
+  Channels · expected 2 · found 1
+    Review output routing and the channel count.
+  Sample rate · expected 48000 Hz · found 44100 Hz
+    Match the audio export sample rate.
+[PASS] intro.json
+[FIX] slate.json
+  Audio streams · expected 1 · found 0
+    Export one audio stream containing the intended mix.
+
+Review by check · Frame size (1), Average fps (1), Channels (1), Sample rate (1), Audio streams (1)
+
+1 passed · 2 need fixes · 0 incomplete · exit 1
+Stream metadata only. Review picture, edits, captions, cadence and sound separately.
