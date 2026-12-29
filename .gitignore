@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+.DS_Store
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.json
+*.html
+!examples/*.json
+!index.html
+*.zip
+*.log

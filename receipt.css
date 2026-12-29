@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+:root{--ink:#192f29;--dim:#52635d;--line:#dce3dc;--lime:#bbf978;--paper:#f4f6ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+h1,h2,.brand{letter-spacing:-.04em;line-height:1.15}
+h2{font-size:1.35rem}
+p,small{color:var(--dim)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:790;font-size:1.25rem}
+.printout{margin:auto;max-width:960px;padding:clamp(15px,5vw,48px)}
+.printout h1{margin:32px 0 12px}
+.printout p{margin-bottom:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 14px;gap:8px}
+.stat{border-radius:12px;padding:15px;font-size:.84rem;font-weight:640}
+.stat b{display:block;font-size:1.72rem;letter-spacing:-.04em;line-height:1;margin-bottom:9px;font-variant-numeric:tabular-nums}
+.all{background:#edf1ee;color:#2a4539}
+.pass{background:#dff5de;color:#20552d}
+.fix{background:#ffe8d7;color:#90380b}
+.unknown,.error{background:#ece8fd;color:#573d93}
+details{border:1px solid var(--line);border-radius:14px;background:white;margin-top:10px}
+summary{display:flex;align-items:center;gap:14px;list-style:none;padding:17px 16px;cursor:pointer;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#f5f9f3}
+.tag{display:inline-block;border-radius:6px;font-size:.75rem;font-weight:720;line-height:1.5;padding:4px 9px;text-align:center}
+.file{flex:1;min-width:0}
+.file strong{display:block;font-size:.98rem}
+.file small{display:block;font-size:.82rem;margin-top:2px}
+.arrow{font:1.3rem/1 system-ui;transform:translateY(-3px)}
+details[open] .arrow{transform:rotate(180deg) translateY(-2px)}
+.errorcopy{padding:8px 18px 18px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:.85rem}
+td,th{padding:11px 10px;vertical-align:top;border-top:1px solid var(--line);font-weight:500}
+th{font-weight:670}
+td:first-child,th:first-child{padding-left:16px}
+thead th{color:var(--dim);background:#f5f8f3;font-size:.78rem}
+th:last-child{width:35%}
+td p{margin:6px 0 0;font-size:.8rem}
+footer{padding:22px 0 36px;font-size:.86rem;color:var(--dim)}
+:focus-visible{outline:3px solid #2664ce;outline-offset:3px}
+@media(max-width:680px){
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{padding:12px}
+summary{gap:9px;padding:14px 10px;flex-wrap:wrap}
+.file{flex-basis:52%}
+table,tbody,tr,td,th{display:block}
+td,th{border:0;padding:2px 14px}
+tr{border-top:1px solid var(--line);padding:10px 0}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+td[data-key]::before{content:attr(data-key);display:inline-block;min-width:82px;color:var(--dim)}
+}
+@media print{
+body{background:white;color:black}
+details,tr,.metrics,summary{break-inside:avoid}
+details{break-inside:auto}
+summary{break-after:avoid}
+.arrow{display:none}
+.printout{padding:0}
+}

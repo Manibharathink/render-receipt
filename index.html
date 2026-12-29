@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Render Receipt · Video delivery checks</title>
+<link href="receipt.css" rel="stylesheet">
+<link href="desk.css" rel="stylesheet">
+<script defer src="engine.js"></script>
+<script defer src="report.js"></script>
+<script defer src="samples.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#bbf978"/><path d="M10 10h16v18l-4-2-4 2-4-2-4 2Z" fill="#152d25"/><path d="M14 18l3 3 5-6" fill="none" stroke="#bbf978" stroke-width="2.5" stroke-linecap="round"/></svg> Render Receipt</div>
+<nav><span class="local">Local processing</span><button id="guide" aria-haspopup="dialog">How to use</button></nav>
+</header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">VIDEO DELIVERY &nbsp; / &nbsp; PREFLIGHT</div>
+<h1>Check your exports.</h1>
+<p>Compare a batch of renders against one brief. Find the settings to fix before you send the files.</p></div>
+<svg viewBox="0 0 300 164" width="300" height="164" class="art" aria-hidden="true">
+<g fill="none" stroke="#708f80" stroke-width="1.3">
+<path d="M12 36H288M12 82H288M12 128H288M52 12V152M150 12V152M248 12V152" stroke-dasharray="3 6"/>
+<rect x="36" y="43" width="174" height="98" rx="8" fill="#2c5748"/>
+<path d="M47 65V54H59M186 54H198V65M47 119V130H59M186 130H198V119" stroke="#e2f5e8"/>
+<path d="M104 76v33l28-16z" stroke="#d3eddd" fill="#d3eddd"/>
+<rect x="157" y="9" width="78" height="140" rx="9" fill="#b9f87b" stroke="#172e27" stroke-width="5"/>
+<path d="M168 21h56v116h-56z" stroke="#508044" stroke-dasharray="4 4"/>
+<path d="M171 89v-9m5 16V70m5 28V66m5 18V77m5 17V60m5 40V71m5 15V76m5 16V56m5 37V64m5 21V76m5 7V71" stroke="#204433" stroke-width="3"/>
+<circle cx="234" cy="120" r="26" fill="#fcfaf2" stroke="#172e27" stroke-width="5"/>
+<path d="M223 119l8 8 15-16" stroke="#183a30" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
+</section>
+<div class="desk">
+<aside>
+<section class="panel">
+<h2><span>01</span> Delivery brief</h2>
+<label for="preset">Example or custom spec</label>
+<select id="preset">
+<option value="reel25">Vertical · 25 fps</option>
+<option value="wide24">Landscape · 23.976 fps</option>
+<option value="uhd30">UHD · 29.97 fps</option>
+<option value="silent">Square · No audio</option>
+<option value="custom" disabled>Custom spec</option>
+</select>
+<p id="spec"></p>
+<div class="actions"><button id="import">Load spec</button><button id="export">Save spec</button></div>
+<input hidden type="file" accept=".json,application/json" id="brief" aria-label="Custom brief">
+</section>
+<section class="panel">
+<h2><span>02</span> Probe files</h2>
+<div id="drop">
+<svg width="29" height="29" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+<strong>Drop ffprobe JSON here</strong><small>Up to 50 files · 2 MiB each</small>
+<button id="pick" class="primary">Choose JSON files</button>
+<input id="files" type="file" hidden multiple accept=".json,application/json" aria-label="Probe files">
+</div>
+<button id="example">Restore sample batch</button>
+<p class="muted">Only metadata files are read in this tab. Selecting a new batch replaces the previous one.</p>
+</section>
+</aside>
+<section class="panel" id="results" tabindex="-1">
+<div class="split"><h2>Batch report</h2><span class="sample" id="badge">Sample files</span></div>
+<p id="error" role="alert" hidden></p>
+<div id="status" role="status"></div>
+<p id="printspec"></p>
+<div id="metrics"></div>
+<div id="summary"></div>
+<div class="split toolbar">
+<label class="check"><input type="checkbox" id="problems"> Only issues</label>
+<label class="check"><input type="checkbox" id="hide"> Hide filenames</label>
+</div>
+<div id="rows"></div>
+<div class="actions exports"><button class="primary" id="json">Save report JSON</button><button id="print">Print / PDF</button><button id="clear">Clear</button></div>
+<p class="muted">Stream metadata only. Review picture, edits, captions, cadence and sound separately.</p>
+</section>
+</div>
+<footer>Render Receipt · 1.0.0 &nbsp; / &nbsp; MIT &nbsp; / &nbsp; <a href="https://github.com/Manibharathink/render-receipt" rel="noreferrer">Source &amp; CLI</a></footer>
+</main>
+<dialog id="instructions" aria-labelledby="how">
+<div class="split"><h2 id="how">Check a delivery</h2><button id="close">Close</button></div>
+<ol>
+<li>With FFmpeg installed, run the command below in your export folder. Change the input name and use a new output name each time.</li>
+<li>Pick a brief and drop the generated JSON files here. Expand a row for actual values. Presets are examples, not platform requirements.</li>
+<li>Save a spec, edit its numbers or codec names in a text editor, then load it here. Use exact rates such as <code>24000/1001</code>. All briefs expect one video stream, square pixels and no rotation flag.</li>
+<li>Save or print the report. Hide filenames before sharing. Raw probes may contain private tags, so keep them local.</li>
+</ol>
+<pre tabindex="0">ffprobe -v error -show_streams -show_format -of json -o "clip.json" "clip.mp4"</pre>
+<p lang="ta">வீடியோவின் JSON கோப்பை மட்டும் தேர்வு செய்யவும். ஒவ்வொரு வரியையும் திறந்தால் எதிர்பார்த்த அளவும் கிடைத்த அளவும் தெரியும்.</p>
+</dialog>
+</body>
+</html>
